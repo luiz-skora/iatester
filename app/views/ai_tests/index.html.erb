@@ -1,0 +1,31 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar-config history-sidebar">
+    <div class="panel-header">
+      <%= link_to "← Voltar ao Lab", root_path, class: "btn-back", data: { turbo: false } %>
+      <h3>Histórico de Requisições</h3>
+    </div>
+
+    <div class="history-list">
+      <% @ai_tests.each do |test| %>
+        <%= link_to ai_test_path(test), data: { turbo_frame: "ai_test_details" }, class: "history-item" do %>
+          <span class="badge-model"><%= test.provider %></span>
+          <span class="date"><%= test.created_at.strftime("%d/%m %H:%M") %></span>
+          <p class="prompt-snippet"><%= truncate(test.prompt, length: 60) %></p>
+        <% end %>
+      <% end %>
+      <% if @ai_tests.empty? %>
+        <p style="color: #64748b; font-size: 0.85rem;">Nenhuma requisição encontrada.</p>
+      <% end %>
+    </div>
+  </aside>
+
+  <section class="main-content">
+    <turbo-frame id="ai_test_details">
+      <div class="results-area">
+        <div class="empty-state">
+          <p>Selecione uma requisição no painel lateral para ver os detalhes.</p>
+        </div>
+      </div>
+    </turbo-frame>
+  </section>
+</div>

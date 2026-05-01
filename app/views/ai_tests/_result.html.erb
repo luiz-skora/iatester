@@ -1,0 +1,19 @@
+<div class="ai-response-content">
+  <div class="response-header">
+    <div class="model-info">
+      <span class="badge-model"><%= ai_test.ai_model %></span>
+      <span class="badge-format"><%= ai_test.response_format.upcase if ai_test.response_format.present? %></span>
+    </div>
+    <div class="telemetry-data">
+      <span title="Estimativa Tiktoken">Est: <strong><%= ai_test.estimated_tokens %></strong></span>
+      <span title="Real da API">Real: <strong><%= ai_test.total_tokens %></strong></span>
+      <% if ai_test.reasoning_tokens.to_i > 0 %>
+        <span class="badge-reasoning">Pensamento: <%= ai_test.reasoning_tokens %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="response-body">
+    <%= simple_format(ai_test.response_text) %>
+  </div>
+</div>

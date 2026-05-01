@@ -1,0 +1,91 @@
+<div data-controller="ai-selector" data-ai-selector-configs-value="<%= @ai_configs.to_json %>" data-action="tabs:change@document->ai-selector#syncFromTabs">
+<%= form_with model: @ai_test, url: ai_tests_path, data: { action: "submit->ai-selector#setLoadingState" }, class: "modern-form" do |f| %>
+  <fieldset <%= "disabled" unless current_user.api_access? %>>
+    <legend>Parâmetros Básicos</legend>
+    <div class="field-group">
+      <%= f.label :provider, "Provedor de IA" %>
+      <div class="radio-group">
+        <label class="radio-option">
+          <%= f.radio_button :provider, "openai", checked: true, data: { action: "change->ai-selector#updateModels" }  %>
+          <span class="radio-label">OpenAI</span>
+        </label>
+        <label class="radio-option">
+          <%= f.radio_button :provider, "deepseek", data: { action: "change->ai-selector#updateModels" } %>
+          <span class="radio-label">DeepSeek</span>
+        </label>
+        <label class="radio-option">
+          <%= f.radio_button :provider, "gemini", data: { action: "change->ai-selector#updateModels" } %>
+          <span class="radio-label">Gemini</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="label-row">
+        <%= f.label :temperature, "Temperatura" %>
+        <span class="badge-value" id="temp-display">0.7</span>
+      </div>
+      <%= f.range_field :temperature, min: 0, max: 2, step: 0.1, value: 0.7, class: "slider", oninput: "document.getElementById('temp-display').innerText = this.value" %>
+    </div>
+  </fieldset>
+
+  <fieldset <%= "disabled" unless current_user.api_access? %>>
+    <legend>Modelo da IA</legend>
+    <div class="field-group">
+      <%= f.label :ai_model, "Selecione o Modelo" %>
+      <%= f.select :ai_model, [], {},
+            { class: "select-input", data: { ai_selector_target: "modelSelect" } } %>
+    </div>
+  </fieldset>
+
+  <fieldset <%= "disabled" unless current_user.api_access? %>>
+    <legend>Configuração de Saída</legend>
+    <div class="field-group">
+      <%= f.label :response_format, "Formato da Resposta" %>
+      <div class="radio-group">
+        <label class="radio-option">
+          <%= f.radio_button :response_format, "text", checked: true %>
+          <span class="radio-label">Texto Puro</span>
+        </label>
+        <label class="radio-option">
+          <%= f.radio_button :response_format, "json" %>
+          <span class="radio-label">JSON Object</span>
+        </label>
+      </div>
+      <small>Nota: Ao escolher JSON, certifique-se de pedir JSON no seu prompt.</small>
+    </div>
+  </fieldset>
+
+  <fieldset <%= "disabled" unless current_user.api_access? %>>
+    <legend>Parâmetros Avançados</legend>
+    <div class="field-row">
+      <div class="field-group flex-1">
+        <%= f.label :max_tokens, "Max Tokens" %>
+        <%= f.number_field :max_tokens, value: 500, class: "select-input" %>
+        <small>Limite de resposta</small>
+      </div>
+      <div class="field-group flex-1">
+        <%= f.label :top_p, "Top P" %>
+        <%= f.number_field :top_p, value: 1.0, step: 0.1, class: "select-input" %>
+        <small>Diversidade (Nucleus)</small>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset <%= "disabled" unless current_user.api_access? %>>
+    <legend>Conteúdo</legend>
+    <div class="field-group">
+      <%= f.label :system_instructions, "Instruções do Sistema" %>
+      <%= f.text_area :system_instructions, rows: 3, placeholder: "Ex: Você é um especialista em..." %>
+    </div>
+    <div class="field-group">
+      <%= f.label :prompt, "Seu Prompt" %>
+      <%= f.text_area :prompt, rows: 8, placeholder: "Digite sua pergunta aqui..." %>
+    </div>
+  </fieldset>
+
+  <div class="form-footer">
+    <%= f.submit "Disparar Requisição", class: "btn-primary-action" if current_user.api_access? %>
+  </div>
+<% end %>
+</div>

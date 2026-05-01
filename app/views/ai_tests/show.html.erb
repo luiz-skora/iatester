@@ -1,0 +1,41 @@
+<turbo-frame id="ai_test_details">
+  <div class="panel-header">
+    <h3>Detalhes da Requisição</h3>
+  </div>
+
+  <div class="history-grid">
+    <!-- Coluna 1: Parâmetros (Read-only) -->
+      <div class="history-params modern-form">
+        <fieldset disabled>
+          <legend>Parâmetros Utilizados</legend>
+          <div class="field-group">
+            <label>Provedor / Modelo</label>
+            <input type="text" class="select-input" value="<%= @ai_test.provider.capitalize %> - <%= @ai_test.ai_model %>" disabled>
+          </div>
+          <div class="field-row">
+            <div class="field-group flex-1">
+              <label>Temperatura</label>
+              <input type="text" class="select-input" value="<%= @ai_test.temperature %>" disabled>
+            </div>
+            <div class="field-group flex-1">
+              <label>Max Tokens</label>
+              <input type="text" class="select-input" value="<%= @ai_test.max_tokens %>" disabled>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Instruções do Sistema</label>
+            <textarea class="select-input" rows="3" disabled><%= @ai_test.system_instructions %></textarea>
+          </div>
+        <div class="field-group">
+          <label>Prompt</label>
+          <textarea class="select-input" rows="6" disabled><%= @ai_test.prompt %></textarea>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Coluna 2: Resposta -->
+    <div class="history-response">
+      <%= render "ai_tests/result", ai_test: @ai_test %>
+    </div>
+  </div>
+</turbo-frame>

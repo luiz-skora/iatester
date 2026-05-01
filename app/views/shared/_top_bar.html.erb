@@ -1,0 +1,13 @@
+<header class="top-bar">
+  <%= link_to root_path, class: "no-paint" do %>
+    <div class="brand">
+      <strong>IA</strong> Tester <span class="tag">Lab</span>
+    </div>
+  <% end %>
+
+  <div class="user-menu">
+    <%= link_to "Histórico", ai_tests_path, class: "btn-history" %>
+    <span class="user-name"><%= current_user.name %></span>
+    <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "btn-logout" %>
+  </div>
+</header>

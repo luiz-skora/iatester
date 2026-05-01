@@ -1,0 +1,31 @@
+<h2><%= t('.sign_in') %></h2>
+
+<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <div class="input-group">
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "E-mail" %>
+  </div>
+
+  <div class="input-group">
+    <%= f.password_field :password, autocomplete: "current-password", placeholder: "Senha" %>
+  </div>
+
+  <div class="form-options">
+    <% if devise_mapping.rememberable? %>
+      <label class="checkbox-container">
+        <%= f.check_box :remember_me %>
+        Lembrar de mim
+      </label>
+    <% end %>
+    <%= link_to "Esqueceu a senha?", new_password_path(resource_name), class: "forgot-link" %>
+  </div>
+
+  <%= f.submit t('.sign_in'), class: "btn-login" %>
+<% end %>
+
+<div class="auth-divider"><span>ou</span></div>
+
+<%= render partial: "devise/shared/google_button" %>
+
+<div class="auth-footer">
+  Não tem uma conta? <%= link_to "Crie agora", new_registration_path(resource_name) %>
+</div>

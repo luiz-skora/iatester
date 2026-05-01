@@ -1,0 +1,38 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar-config">
+    <div class="panel-header">
+      <i class="icon-settings"></i>
+      <h3>Configurações do Teste</h3>
+    </div>
+
+    <%= render "ai_tests/form" %>
+  </aside>
+
+  <section class="main-content" data-controller="tabs" data-action="ai-selector:change@document->tabs#syncFromSelector ai-selector:loading@document->tabs#updateLoadingStatus">
+    <%= turbo_stream_from "ai_results_user_#{current_user.id}" %>
+    <div class="panel-header">
+      <h3>Resultados das APIs</h3>
+    </div>
+
+    <div class="tabs-container">
+      <nav class="tabs-header">
+        <button class="tab-btn active" data-tabs-target="btn" data-action="click->tabs#select" data-target="openai-res" data-provider="openai">OpenAI</button>
+        <button class="tab-btn" data-tabs-target="btn" data-action="click->tabs#select" data-target="deepseek-res" data-provider="deepseek">DeepSeek</button>
+        <button class="tab-btn" data-tabs-target="btn" data-action="click->tabs#select" data-target="gemini-res" data-provider="gemini">Gemini</button>
+      </nav>
+
+      <div class="tabs-content">
+        <div id="openai-res" class="tab-panel active" data-tabs-target="panel">
+          <div class="response-placeholder" data-tabs-target="status" data-provider="openai">Aguardando requisição no OpenAI...</div>
+        </div>
+        <div id="deepseek-res" class="tab-panel" data-tabs-target="panel">
+          <div class="response-placeholder" data-tabs-target="status" data-provider="deepseek">Aguardando requisição no DeepSeek...</div>
+        </div>
+        <div id="gemini-res" class="tab-panel" data-tabs-target="panel">
+          <div class="response-placeholder" data-tabs-target="status" data-provider="gemini">Aguardando requisição no Gemini...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
